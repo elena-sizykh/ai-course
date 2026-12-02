@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Регистрация в ChatGPT и Perplexity · ИИ в жизнь</title>
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --light-bg:       #F2F0EB;
+    --light-bg-card:  #FFFFFF;
+    --light-text:     #1C1C1C;
+    --light-muted:    #9B9B9B;
+    --light-border:   #E5E3DD;
+    --light-hover-bg: #F5F5F2;
+    --purple:         #4A3FD4;
+    --orange-red:     #E8472A;
+    --green:          #2DB88A;
+    --blue:           #4A9FD4;
+    --card-purple-bg: #EEEAF8;
+    --card-green-bg:  #E8F8F3;
+    --card-red-bg:    #FEF0EE;
+    --radius:    12px;
+    --radius-sm:  8px;
+    --radius-pill: 999px;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #F0EEE9;
+    color: #1C1C1C;
+    line-height: 1.6;
+  }
+
+  a.demo-tool-pill { color: #1C1C1C; }
+  a.demo-tool-pill:hover { border-color: var(--purple); text-decoration: none; }
+  a { color: var(--purple); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ── HEADER ── */
+  .page-header {
+    background: var(--light-bg);
+    border-bottom: 1px solid var(--light-border);
+    padding: 48px 64px;
+  }
+  .page-header .breadcrumb {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--light-muted);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .page-header .breadcrumb::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 1.5px;
+    background: var(--light-muted);
+  }
+  .page-header h1 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 52px;
+    font-weight: 900;
+    letter-spacing: -.02em;
+    line-height: 1.1;
+  }
+  .page-header h1 span { color: var(--purple); }
+  .page-header .subtitle {
+    margin-top: 12px;
+    font-size: 16px;
+    color: var(--light-muted);
+    max-width: 600px;
+  }
+  .page-header .tool-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  /* ── LAYOUT ── */
+  .section {
+    padding: 64px 48px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .section + .section { border-top: 1px solid var(--light-border); }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--purple);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 1.5px;
+    background: currentColor;
+  }
+
+  .section-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: -.02em;
+    margin-bottom: 8px;
+  }
+  .section-title span { color: var(--purple); }
+
+  .section-desc {
+    font-size: 15px;
+    color: var(--light-muted);
+    margin-bottom: 40px;
+    max-width: 640px;
+  }
+
+  /* ── DEMO COMPONENTS (from guide) ── */
+  .demo-tool-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--light-border);
+    border-radius: var(--radius-pill);
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    background: white;
+    color: #1C1C1C;
+  }
+  .demo-tool-pill .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .demo-list-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px 16px;
+    background: white;
+    border: 1px solid var(--light-border);
+    border-radius: var(--radius-sm);
+    width: 100%;
+    font-size: 13px;
+  }
+  .demo-list-item .item-num { color: var(--light-muted); font-size: 12px; min-width: 20px; flex-shrink: 0; }
+  .demo-list-item .item-body { flex: 1; }
+  .demo-list-item .item-title { font-weight: 700; font-size: 14px; color: #1C1C1C; margin-bottom: 2px; }
+  .demo-list-item .item-desc  { font-size: 12px; color: #4A4A4A; line-height: 1.5; }
+  .demo-list-item.accent { background: var(--card-purple-bg); border-color: #C5BCF0; }
+  .demo-list-item.accent .item-num { color: var(--purple); }
+  .demo-list-item.accent .item-title { color: var(--purple); }
+  .demo-list-item.green-item { border-left: 3px solid var(--green); }
+  .demo-list-item.green-item .item-num { color: var(--green); }
+  .demo-list-item.orange-item { border-left: 3px solid var(--orange-red); }
+  .demo-list-item.orange-item .item-num { color: var(--orange-red); }
+  .demo-list-item.blue-item { border-left: 3px solid var(--blue); }
+  .demo-list-item.blue-item .item-num { color: var(--blue); }
+  .demo-list-item.purple-item { border-left: 3px solid var(--purple); }
+
+  .demo-content-card {
+    background: white;
+    border: 1px solid var(--light-border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    width: 100%;
+  }
+  .demo-content-card.highlighted { background: var(--card-purple-bg); border-color: #C5BCF0; }
+  .demo-content-card.green { background: var(--card-green-bg); border-color: #A8E8D4; }
+  .demo-content-card.red-light { background: var(--card-red-bg); border-color: #F5C4BC; }
+  .demo-content-card.info-bar { background: #F5F5F2; border-color: var(--light-border); }
+  .demo-num { font-size: 12px; color: var(--light-muted); font-weight: 500; margin-bottom: 4px; }
+  .demo-card-title { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+  .demo-card-body { font-size: 13px; color: #4A4A4A; line-height: 1.6; }
+
+  .demo-breadcrumb {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--light-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .demo-breadcrumb::before {
+    content: '';
+    display: block;
+    width: 16px;
+    height: 1.5px;
+    background: var(--light-muted);
+  }
+  .demo-breadcrumb.purple { color: var(--purple); }
+  .demo-breadcrumb.purple::before { background: var(--purple); }
+
+  /* ── COMP-BOX (from guide) ── */
+  .comp-box {
+    background: white;
+    border-radius: var(--radius);
+    border: 1px solid var(--light-border);
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .comp-header {
+    padding: 12px 16px;
+    background: var(--light-bg);
+    border-bottom: 1px solid var(--light-border);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--light-muted);
+  }
+  .comp-preview {
+    padding: 24px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .comp-preview.col { flex-direction: column; }
+
+  /* ── TOOL HEADER ── */
+  .tool-header {
+    padding: 24px 20px 20px;
+    border-bottom: 1px solid var(--light-border);
+    margin-bottom: 0;
+  }
+  .tool-name-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .tool-name {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: -.02em;
+    line-height: 1;
+  }
+  .tool-url {
+    font-size: 13px;
+    color: var(--light-muted);
+    font-style: italic;
+  }
+  a.tool-url:hover { text-decoration: underline; }
+  a.meta-tag { text-decoration: none; cursor: pointer; }
+  a.meta-tag:hover { opacity: .8; text-decoration: none; }
+  .tool-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .meta-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--light-border);
+    background: var(--light-bg);
+    color: #4A4A4A;
+  }
+  .meta-tag.vpn-no   { color: var(--green); border-color: #A8E8D4; background: var(--card-green-bg); }
+  .meta-tag.vpn-yes  { color: var(--orange-red); border-color: #F5C4BC; background: var(--card-red-bg); }
+  .meta-tag.easy     { color: var(--green); border-color: #A8E8D4; background: var(--card-green-bg); }
+  .meta-tag.medium   { color: #A07800; border-color: #F5E0A0; background: #FEFAED; }
+  .meta-tag.hard     { color: var(--orange-red); border-color: #F5C4BC; background: var(--card-red-bg); }
+  .tool-desc-text {
+    font-size: 14px;
+    color: #4A4A4A;
+    line-height: 1.65;
+    max-width: 640px;
+  }
+
+  /* ── STEP LIST ── */
+  .step-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 4px 20px 8px;
+  }
+  .step-row {
+    display: flex;
+    gap: 0;
+    position: relative;
+  }
+  .step-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 36px;
+    flex-shrink: 0;
+  }
+  .step-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+    margin-top: 13px;
+  }
+  .step-line {
+    width: 1px;
+    flex: 1;
+    min-height: 12px;
+    margin-top: 4px;
+    background: var(--light-border);
+  }
+  .step-body {
+    padding: 12px 0 16px 12px;
+    flex: 1;
+  }
+  .step-title { font-size: 14px; font-weight: 700; color: #1C1C1C; margin-bottom: 3px; }
+  .step-text  { font-size: 13px; color: #4A4A4A; line-height: 1.6; }
+  .step-text a { color: var(--purple); }
+
+  /* ── CALLOUT (info bar style from guide) ── */
+  .callout-row {
+    background: #F5F5F2;
+    border: 1px solid var(--light-border);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    font-size: 13px;
+    color: #4A4A4A;
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+  .callout-row strong { color: #1C1C1C; }
+  .callout-row.warn   { background: var(--card-red-bg); border-color: #F5C4BC; }
+  .callout-row.tip    { background: var(--card-green-bg); border-color: #A8E8D4; }
+  .callout-row.purple { background: var(--card-purple-bg); border-color: #C5BCF0; }
+
+  /* ── PREP TABLE ── */
+  .prep-table { width: 100%; border-collapse: collapse; background: white; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--light-border); }
+  .prep-table th { background: var(--light-bg); padding: 11px 16px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--light-muted); text-align: left; border-bottom: 1px solid var(--light-border); }
+  .prep-table td { padding: 14px 16px; border-bottom: 1px solid var(--light-border); font-size: 13px; vertical-align: top; color: #1C1C1C; }
+  .prep-table tr:last-child td { border-bottom: none; }
+  .prep-table td:first-child { font-weight: 700; width: 20%; }
+  .prep-table td:nth-child(2) { width: 46%; color: #4A4A4A; line-height: 1.7; }
+  .prep-table td:last-child { width: 34%; color: var(--light-muted); font-size: 12px; }
+  .prep-table .warn-note { color: var(--orange-red); font-size: 12px; margin-top: 4px; font-weight: 600; }
+  .prep-table a { color: var(--purple); }
+
+  /* ── SUMMARY TABLE ── */
+  .sum-table { width: 100%; border-collapse: collapse; background: white; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--light-border); }
+  .sum-table th { background: var(--light-bg); padding: 11px 16px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--light-muted); text-align: left; border-bottom: 1px solid var(--light-border); }
+  .sum-table td { padding: 14px 16px; border-bottom: 1px solid var(--light-border); font-size: 13px; vertical-align: middle; }
+  .sum-table tr:last-child td { border-bottom: none; }
+  .sum-table .svc-name { font-weight: 800; font-size: 14px; }
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: var(--radius-pill);
+    border: 1px solid;
+    white-space: nowrap;
+  }
+  .badge-no       { color: var(--green); border-color: #A8E8D4; background: var(--card-green-bg); }
+  .badge-yes      { color: var(--orange-red); border-color: #F5C4BC; background: var(--card-red-bg); }
+  .badge-sometimes { color: #A07800; border-color: #F5E0A0; background: #FEFAED; }
+  .badge-always   { color: var(--orange-red); border-color: #F5C4BC; background: var(--card-red-bg); }
+
+  /* ── FOOTER ── */
+  .guide-footer {
+    background: var(--light-bg);
+    border-top: 1px solid var(--light-border);
+    color: var(--light-muted);
+    padding: 36px 64px;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .guide-footer strong { color: #1C1C1C; }
+  .guide-footer a { color: var(--purple); }
+
+  .label-row {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--light-muted);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--light-border);
+  }
+
+  @media(max-width:768px){
+    .page-header, .section { padding: 32px 24px; }
+    .page-header h1 { font-size: 32px; }
+    .section-title { font-size: 24px; }
+    .guide-footer { padding: 28px 24px; flex-direction: column; text-align: center; }
+    .prep-table td:last-child, .prep-table th:last-child { display: none; }
+  }
+
+  @media(max-width:480px){
+    .section-title, .page-header h1 { overflow-wrap: break-word; }
+    .step-body, .item-body { min-width: 0; }
+    .prep-table td, .prep-table th, .sum-table td, .sum-table th { padding: 10px 9px; }
+    .sum-table .status-badge { white-space: normal; }
+  }
+</style>
+<style>
+@font-face{font-family:Course;src:url('../fonts/OpenSans-Regular.ttf')}
+@font-face{font-family:Course;font-weight:700;src:url('../fonts/OpenSans-Bold.ttf')}
+@font-face{font-family:Course;font-weight:900;src:url('../fonts/OpenSans-ExtraBold.ttf')}
+:root{--light-bg:#FBFAF8;--light-muted:#4B4B62;--purple:#493BC7;--card-green-bg:#E5F2EC;--card-purple-bg:#F0EDF9}
+body,.page-header h1,.section-title,.tool-name{font-family:Course,sans-serif}
+body{background:#FBFAF8;color:#18182D}
+.section{max-width:1000px}.section-title{line-height:1.25}
+.library-nav{padding:16px 24px;max-width:1000px;margin:auto;font-size:14px}
+.library-nav a{margin-right:18px}
+.table-scroll{overflow-x:auto}
+@media(max-width:768px){.prep-table td:last-child,.prep-table th:last-child{display:table-cell}.prep-table{min-width:630px}.sum-table{min-width:580px}}
+@media print{
+ @page{size:A4;margin:17mm 15mm 17mm}
+ body{font-size:10pt;background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .library-nav{display:none}
+ .page-header{padding:20px 0 25px;background:white;border:none}
+ .page-header h1{font-size:31pt}
+ .page-header .subtitle{font-size:11pt;line-height:1.55;max-width:none}
+ .page-header .breadcrumb{font-size:9pt;margin-bottom:20px}
+ .section{padding:20px 0 0;max-width:none;margin:0;break-inside:auto}
+ .section+.section{border:0}
+ .section-title{font-size:23pt;margin:0 0 14px}
+ .section-label{font-size:8pt;margin-bottom:10px}
+ .section-desc{font-size:10.5pt;margin-bottom:14px}
+ .comp-box{overflow:visible;margin-bottom:14px;border-color:#D7D6DE}
+ .tool-header{padding:15px 15px 12px}
+ .tool-name{font-size:23pt}.tool-url{font-size:10pt}
+ .tool-desc-text{font-size:10.5pt;line-height:1.55}
+ .step-list{padding:0 14px 5px;display:block}
+ .step-row{break-inside:avoid}.step-body{padding:10px 0 10px 10px}
+ .step-title{font-size:10.8pt}.step-text{font-size:10pt;line-height:1.5}
+ .step-num{font-size:9pt;margin-top:10px}
+ .callout-row{font-size:10pt;line-height:1.5;padding:10px 12px;break-inside:avoid}
+ table{overflow:visible!important}tr{break-inside:avoid}thead{display:table-header-group}
+ .prep-table td,.sum-table td{font-size:9.5pt;line-height:1.45;padding:10px 9px}
+ .prep-table td:last-child{font-size:9pt;color:#4B4B62}
+ .prep-table th,.sum-table th{font-size:8.5pt;color:white;background:#493BC7;padding:10px 9px}
+ .table-scroll{overflow:visible}.prep-table,.sum-table{min-width:0}
+ .prep-table td:last-child,.prep-table th:last-child{display:table-cell}
+ .status-badge{font-size:9pt;white-space:normal}.sum-table .svc-name{font-size:10pt}
+ #chatgpt,#perplexity,#desktop,#office,#mobile,#app-store,#support,#extra{break-before:page}
+ #check{padding-top:25px}.guide-footer{padding:16px 0;background:white;font-size:9pt;margin-top:16px;break-inside:avoid}
+ .tool-pills{gap:6px}.demo-tool-pill{font-size:9pt;padding:5px 9px}
+ a{text-decoration:none}h2,h3{break-after:avoid}
+}
+</style><script>if(sessionStorage.getItem("slides_ok")!=="1"){location.replace("../../slides/");}</script></head>
+
+
+<body><nav class="library-nav"><a href="../index.html">← Вся библиотека</a><a href="11-registration.pdf" download>Скачать PDF</a></nav>
+
+<header class="page-header">
+  <div class="breadcrumb">Курс «ИИ в жизнь» · Елена Сизых</div>
+  <h1>Регистрация<br>в <span>ИИ-инструментах</span></h1>
+  <p class="subtitle">К занятию понадобятся ChatGPT и Perplexity. Создайте два аккаунта и отправьте по одному запросу в каждом. Для занятия достаточно бесплатных версий. Покупать подписку сразу необязательно. Если хочется попробовать больше функций, можно начать с начального платного тарифа в том сервисе, который вам интереснее.</p>
+  <div class="tool-pills">
+    <a href="#chatgpt" class="demo-tool-pill"><span class="dot" style="background:var(--orange-red)"></span> ChatGPT</a>
+    <a href="#perplexity" class="demo-tool-pill"><span class="dot" style="background:var(--blue)"></span> Perplexity</a>
+  </div>
+</header>
+
+<section class="section" id="start">
+  <div class="section-label">Перед стартом</div>
+  <h2 class="section-title">Что подготовить <span>заранее</span></h2>
+  <p class="section-desc">Откройте почту и браузер. Зарегистрироваться можно с компьютера или телефона.</p><div class="table-scroll"><table class="prep-table">
+    <thead><tr><th scope="col">Что нужно</th><th scope="col">Где взять</th><th scope="col">Для каких сервисов</th></tr></thead>
+    <tbody>
+<tr><td>E-mail</td><td>Подойдёт почта, которую вы можете открыть прямо сейчас. На неё может прийти письмо для входа.</td><td>ChatGPT, Perplexity</td></tr>
+<tr><td>Аккаунт Google</td><td>Если у вас есть Gmail, можно сразу нажать «Продолжить с Google». Если удобнее, используйте вход по e-mail.</td><td>По желанию для обоих сервисов</td></tr>
+    </tbody>
+  </table></div><div style="margin-top:24px; display:flex; flex-direction:column; gap:8px;"><div class="callout-row "><strong>🌐 Перевести страницу.</strong> В Chrome нажмите на страницу правой кнопкой мыши → «Перевести на русский».</div></div>
+</section>
+
+<section class="section" id="chatgpt">
+  <div class="section-label" style="color:var(--orange-red)">Инструмент 1</div>
+  <div class="comp-box">
+    <div class="tool-header">
+      <div class="tool-name-row"><h2 class="tool-name" style="color:var(--orange-red)">ChatGPT</h2><a href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" class="tool-url">chatgpt.com ↗</a></div>
+      <div class="tool-meta-row"><span class="meta-tag easy">Бесплатный план</span><span class="meta-tag ">⏱ 3–5 мин</span><a href="#desktop" class="meta-tag">↓ На компьютер</a><a href="#mobile" class="meta-tag">↓ На телефон</a><a href="#office" class="meta-tag">↓ В Microsoft 365</a></div>
+      <p class="tool-desc-text">ИИ-ассистент от OpenAI. Помогает писать, придумывать и разбирать задачи по шагам. Россия пока не входит в <a href="https://help.openai.com/en/articles/7947663-chatgpt-supported-countries" target="_blank" rel="noopener noreferrer">список поддерживаемых стран OpenAI</a>. Если вы в России, начните с <a href="#perplexity">Perplexity</a>.</p>
+    </div>
+    <div class="step-list">
+      <div class="step-row">
+        <div class="step-left">
+          <div class="step-num" style="background:rgba(232,71,42,.12);color:var(--orange-red);border:1.5px solid rgba(232,71,42,.3)">1</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body"><div class="step-title">Откройте chatgpt.com</div><div class="step-text">Перейдите на <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">chatgpt.com</a> → «Зарегистрироваться» (Sign up). Если аккаунт уже есть, нажмите «Войти» (Log in) и переходите к первому запросу.</div></div>
+      </div>
+      <div class="step-row">
+        <div class="step-left">
+          <div class="step-num" style="background:rgba(232,71,42,.12);color:var(--orange-red);border:1.5px solid rgba(232,71,42,.3)">2</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body"><div class="step-title">Выберите способ входа</div><div class="step-text">Нажмите «Продолжить с Google», Apple или Microsoft и выберите свой аккаунт. Для регистрации по почте введите e-mail и следуйте подсказкам на экране.</div></div>
+      </div>
+      <div class="step-row">
+        <div class="step-left">
+          <div class="step-num" style="background:rgba(232,71,42,.12);color:var(--orange-red);border:1.5px solid rgba(232,71,42,.3)">3</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body"><div class="step-title">Завершите регистрацию</div><div class="step-text">Если OpenAI попросит подтвердить почту, откройте письмо и выполните указанный шаг. Заполните поля профиля, если они появятся.</div></div>
+      </div>
+      <div class="step-row">
+        <div class="step-left">
+          <div class="step-num" style="background:rgba(232,71,42,.12);color:var(--orange-red);border:1.5px solid rgba(232,71,42,.3)">4</div>
+          <div class="step-line" style="background:transparent"></div>
+        </div>
+        <div class="step-body"><div class="step-title">Откройте новый чат</div><div class="step-text">Для первого запроса подойдёт бесплатный план Free. Введите запрос в поле сообщения и нажмите стрелку отправки.</div></div>
+      </div>
+    </div>
+    <div style="padding:0 20px 16px"><div class="callout-row tip"><strong>💡 Первый запрос.</strong> «Помоги спланировать мой день. Сначала задай мне три вопроса». Когда в чате появятся вопросы, всё готово.</div></div>
+  </div>
+</section>
+
+<section class="section" id="perplexity">
+  <div class="section-label" style="color:var(--blue)">Инструмент 2</div>
+  <div class="comp-box">
+    <div class="tool-header">
+      <div class="tool-name-row"><h2 class="tool-name" style="color:var(--blue)">Perplexity AI</h2><a href="https://www.perplexity.ai" target="_blank" rel="noopener noreferrer" class="tool-url">perplexity.ai ↗</a></div>
+      <div class="tool-meta-row"><span class="meta-tag easy">Бесплатный план</span><span class="meta-tag ">⏱ 2–3 мин</span><a href="#desktop" class="meta-tag">↓ На компьютер</a><a href="#mobile" class="meta-tag">↓ На телефон</a></div>
+      <p class="tool-desc-text">ИИ-поисковик с источниками. Задаёте вопрос, получаете ответ и ссылки на публикации, по которым его можно проверить.</p>
+    </div>
+    <div class="step-list">
+      <div class="step-row">
+        <div class="step-left">
+          <div class="step-num" style="background:rgba(74,159,212,.12);color:var(--blue);border:1.5px solid rgba(74,159,212,.3)">1</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body"><div class="step-title">Откройте perplexity.ai</div><div class="step-text">Перейдите на <a href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer">perplexity.ai</a> и нажмите «Войти» (Sign in). Здесь же можно создать аккаунт.</div></div>
+      </div>
+      <div class="step-row">
+        <div class="step-left">
+          <div class="step-num" style="background:rgba(74,159,212,.12);color:var(--blue);border:1.5px solid rgba(74,159,212,.3)">2</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body"><div class="step-title">Войдите через Google или e-mail</div><div class="step-text">Нажмите «Continue with Google» и выберите аккаунт. Для входа по почте укажите e-mail, откройте письмо от Perplexity и подтвердите вход по инструкции в письме.</div></div>
+      </div>
+      <div class="step-row">
+        <div class="step-left">
+          <div class="step-num" style="background:rgba(74,159,212,.12);color:var(--blue);border:1.5px solid rgba(74,159,212,.3)">3</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body"><div class="step-title">Выберите план</div><div class="step-text">Чтобы начать бесплатно, пропустите предложение Perplexity Pro и введите вопрос в строку поиска.</div></div>
+      </div>
+      <div class="step-row">
+        <div class="step-left">
+          <div class="step-num" style="background:rgba(74,159,212,.12);color:var(--blue);border:1.5px solid rgba(74,159,212,.3)">4</div>
+          <div class="step-line" style="background:transparent"></div>
+        </div>
+        <div class="step-body"><div class="step-title">Откройте источник</div><div class="step-text">Отправьте запрос ниже. Нажмите на номер источника рядом с ответом, чтобы открыть статью и сверить информацию.</div></div>
+      </div>
+    </div>
+    <div style="padding:0 20px 16px"><div class="callout-row tip"><strong>💡 Первый запрос.</strong> «Что нового в сфере ИИ за последнюю неделю? Дай три новости со ссылками на первоисточники».</div></div>
+  </div>
+</section>
+
+<section class="section" id="desktop">
+  <div class="section-label">Приложения · По желанию</div>
+  <h2 class="section-title">Как скачать приложения <span>на компьютер</span></h2>
+  <p class="section-desc">Выберите свою систему. При первом запуске войдите тем же способом, что и на сайте.</p><div class="comp-box"><div class="comp-header">Windows</div>
+    <div class="step-list">
+      <div class="step-row">
+        <div class="step-left">
+          <div class="step-num" style="background:rgba(74,63,212,.12);color:var(--purple);border:1.5px solid rgba(74,63,212,.3)">1</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body"><div class="step-title">ChatGPT</div><div class="step-text">Откройте <a href="https://chatgpt.com/download/" target="_blank" rel="noopener noreferrer">страницу загрузки ChatGPT</a> на компьютере с Windows и выберите версию для Windows. Запустите скачанный установщик. Если открылся Microsoft Store, нажмите «Установить» (или «Получить»). Затем откройте ChatGPT через «Пуск».</div></div>
+      </div>
+      <div class="step-row">
+        <div class="step-left">
+          <div class="step-num" style="background:rgba(74,63,212,.12);color:var(--purple);border:1.5px solid rgba(74,63,212,.3)">2</div>
+          <div class="step-line" style="background:transparent"></div>
+        </div>
+        <div class="step-body"><div class="step-title">Perplexity</div><div class="step-text">Откройте <a href="https://apps.microsoft.com/detail/9p9xg917pwcj" target="_blank" rel="noopener noreferrer">Perplexity в Microsoft Store</a>. При запросе разрешите открыть магазин → «Установить» → «Открыть». Войдите в свой аккаунт Perplexity.</div></div>
+      </div>
+    </div>
+    
+  </div><div class="comp-box"><div class="comp-header">Mac</div>
+    <div class="step-list">
+      <div class="step-row">
+        <div class="step-left">
+          <div class="step-num" style="background:rgba(74,63,212,.12);color:var(--purple);border:1.5px solid rgba(74,63,212,.3)">1</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body"><div class="step-title">ChatGPT</div><div class="step-text">На Mac откройте <a href="https://chatgpt.com/download/" target="_blank" rel="noopener noreferrer">страницу загрузки ChatGPT</a> и скачайте версию для macOS. Откройте загруженный файл. Если увидите папку Applications («Программы»), перетащите в неё значок ChatGPT. Если открылся мастер установки, следуйте его подсказкам. Запустите ChatGPT из «Программ».</div></div>
+      </div>
+      <div class="step-row">
+        <div class="step-left">
+          <div class="step-num" style="background:rgba(74,63,212,.12);color:var(--purple);border:1.5px solid rgba(74,63,212,.3)">2</div>
+          <div class="step-line" style="background:transparent"></div>
+        </div>
+        <div class="step-body"><div class="step-title">Perplexity</div><div class="step-text">Откройте <a href="https://apps.apple.com/ru/app/perplexity-%D0%B8%D0%B8-%D0%BF%D0%BE%D0%B8%D1%81%D0%BA-%D0%B8-%D1%87%D0%B0%D1%82/id1668000334?platform=mac" target="_blank" rel="noopener noreferrer">Perplexity в Mac App Store</a> → «Загрузить» → «Установить». Подтвердите установку, нажмите «Открыть» и войдите.</div></div>
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+<section class="section" id="office">
+  <div class="section-label">Microsoft 365 · По желанию</div>
+  <h2 class="section-title">Как добавить ChatGPT <span>в Microsoft 365</span></h2>
+  <p class="section-desc">Одна надстройка OpenAI работает в Word, Excel и PowerPoint. Покажем на примере Excel.</p><div class="comp-box"><div class="comp-header">Word · Excel · PowerPoint</div>
+    <div class="step-list">
+      <div class="step-row">
+        <div class="step-left">
+          <div class="step-num" style="background:rgba(74,63,212,.12);color:var(--purple);border:1.5px solid rgba(74,63,212,.3)">1</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body"><div class="step-title">Откройте Excel и найдите надстройку</div><div class="step-text">Откройте любую книгу → «Главная» → «Надстройки» (Add-ins). В поиске введите ChatGPT. Можно сразу открыть <a href="https://marketplace.microsoft.com/en-us/product/WA200010215" target="_blank" rel="noopener noreferrer">карточку ChatGPT в Microsoft Marketplace</a>.</div></div>
+      </div>
+      <div class="step-row">
+        <div class="step-left">
+          <div class="step-num" style="background:rgba(74,63,212,.12);color:var(--purple);border:1.5px solid rgba(74,63,212,.3)">2</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body"><div class="step-title">Проверьте издателя и нажмите «Добавить»</div><div class="step-text">В карточке должно быть указано OpenAI, LLC. В магазине кнопка может называться «Получить» (Get it now). Подтвердите установку.</div></div>
+      </div>
+      <div class="step-row">
+        <div class="step-left">
+          <div class="step-num" style="background:rgba(74,63,212,.12);color:var(--purple);border:1.5px solid rgba(74,63,212,.3)">3</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body"><div class="step-title">Войдите в ChatGPT</div><div class="step-text">Откройте ChatGPT на ленте в Excel, Word или PowerPoint. В боковой панели войдите в свой аккаунт ChatGPT и выберите рабочее пространство, если приложение предложит.</div></div>
+      </div>
+      <div class="step-row">
+        <div class="step-left">
+          <div class="step-num" style="background:rgba(74,63,212,.12);color:var(--purple);border:1.5px solid rgba(74,63,212,.3)">4</div>
+          <div class="step-line" style="background:transparent"></div>
+        </div>
+        <div class="step-body"><div class="step-title">Попробуйте на своей таблице</div><div class="step-text">Откройте книгу с данными. В боковой панели введите запрос «Объясни, что показывает эта таблица, в трёх предложениях».</div></div>
+      </div>
+    </div>
+    <div style="padding:0 20px 16px"><div class="callout-row "><strong>💡 Если это рабочий компьютер.</strong> Если магазин надстроек закрыт или кнопка недоступна, передайте ссылку на карточку ChatGPT администратору Microsoft 365. Он сможет проверить доступ для вашей учётной записи.</div></div>
+  </div>
+</section>
+
+<section class="section" id="mobile">
+  <div class="section-label">Приложения · По желанию</div>
+  <h2 class="section-title">Как скачать приложения <span>на телефон</span></h2>
+  <p class="section-desc">Откройте ссылки прямо с телефона. Выберите приложение для своей системы и войдите в уже созданный аккаунт.</p><div class="comp-box"><div class="comp-header">iPhone · App Store</div>
+    <div class="step-list">
+      <div class="step-row">
+        <div class="step-left">
+          <div class="step-num" style="background:rgba(74,159,212,.12);color:var(--blue);border:1.5px solid rgba(74,159,212,.3)">1</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body"><div class="step-title">Откройте карточки приложений</div><div class="step-text"><a href="https://apps.apple.com/app/openai-chatgpt/id6448311069" target="_blank" rel="noopener noreferrer">ChatGPT в App Store</a> · <a href="https://apps.apple.com/ru/app/perplexity-%D0%B8%D0%B8-%D0%BF%D0%BE%D0%B8%D1%81%D0%BA-%D0%B8-%D1%87%D0%B0%D1%82/id1668000334" target="_blank" rel="noopener noreferrer">Perplexity в App Store</a>. У ChatGPT указан разработчик OpenAI OpCo, LLC, у Perplexity указан Perplexity AI, Inc.</div></div>
+      </div>
+      <div class="step-row">
+        <div class="step-left">
+          <div class="step-num" style="background:rgba(74,159,212,.12);color:var(--blue);border:1.5px solid rgba(74,159,212,.3)">2</div>
+          <div class="step-line" style="background:transparent"></div>
+        </div>
+        <div class="step-body"><div class="step-title">Нажмите «Загрузить»</div><div class="step-text">Подтвердите загрузку с помощью Face ID, Touch ID или пароля Аккаунта Apple. Откройте приложение и нажмите «Войти». Повторите для второго приложения.</div></div>
+      </div>
+    </div>
+    <div style="padding:0 20px 16px"><div class="callout-row "><strong>📱 «Недоступно в вашей стране»?</strong> Проверьте <a href="#app-store">страну App Store</a>. Пока можно открыть сервис в браузере, если он доступен в вашей стране.</div></div>
+  </div><div class="comp-box"><div class="comp-header">Android · Google Play</div>
+    <div class="step-list">
+      <div class="step-row">
+        <div class="step-left">
+          <div class="step-num" style="background:rgba(74,159,212,.12);color:var(--blue);border:1.5px solid rgba(74,159,212,.3)">1</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body"><div class="step-title">Откройте карточки приложений</div><div class="step-text"><a href="https://play.google.com/store/apps/details?id=com.openai.chatgpt" target="_blank" rel="noopener noreferrer">ChatGPT в Google Play</a> · <a href="https://play.google.com/store/apps/details?id=ai.perplexity.app.android" target="_blank" rel="noopener noreferrer">Perplexity в Google Play</a>. У ChatGPT указан разработчик OpenAI, у Perplexity вы увидите PerplexityAI.</div></div>
+      </div>
+      <div class="step-row">
+        <div class="step-left">
+          <div class="step-num" style="background:rgba(74,159,212,.12);color:var(--blue);border:1.5px solid rgba(74,159,212,.3)">2</div>
+          <div class="step-line" style="background:transparent"></div>
+        </div>
+        <div class="step-body"><div class="step-title">Нажмите «Установить» → «Открыть»</div><div class="step-text">Войдите тем же способом, что и на сайте. Например, если регистрировались через Google, выберите тот же Google-аккаунт. Повторите для второго приложения.</div></div>
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+<section class="section" id="app-store">
+  <div class="section-label">iPhone · Если меняете регион</div>
+  <h2 class="section-title">Как поменять страну <span>в App Store</span></h2>
+  <p class="section-desc">Perplexity уже есть в российском App Store. Если вы переехали и хотите сменить страну магазина, обновите её в настройках Аккаунта Apple.</p><div class="comp-box"><div class="comp-header">Настройки Аккаунта Apple</div>
+    <div class="step-list">
+      <div class="step-row">
+        <div class="step-left">
+          <div class="step-num" style="background:rgba(74,63,212,.12);color:var(--purple);border:1.5px solid rgba(74,63,212,.3)">1</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body"><div class="step-title">Подготовьте аккаунт</div><div class="step-text">Потратьте остаток на балансе Apple, дождитесь завершения предзаказов и возвратов. Если подписка мешает смене страны, отмените её и дождитесь конца оплаченного периода. Семейный доступ тоже может блокировать смену.</div></div>
+      </div>
+      <div class="step-row">
+        <div class="step-left">
+          <div class="step-num" style="background:rgba(74,63,212,.12);color:var(--purple);border:1.5px solid rgba(74,63,212,.3)">2</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body"><div class="step-title">Откройте настройки магазина</div><div class="step-text">На iPhone откройте «Настройки» → ваше имя → «Медиаматериалы и покупки» → «Страна/регион». Если появится промежуточное меню, сначала нажмите «Просмотреть».</div></div>
+      </div>
+      <div class="step-row">
+        <div class="step-left">
+          <div class="step-num" style="background:rgba(74,63,212,.12);color:var(--purple);border:1.5px solid rgba(74,63,212,.3)">3</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body"><div class="step-title">Выберите новую страну</div><div class="step-text">Выберите страну проживания и нажмите «Продолжить». Примите условия Apple, укажите действительный платёжный адрес и, если потребуется, способ оплаты, который принимают в этой стране. Нажмите «Готово».</div></div>
+      </div>
+      <div class="step-row">
+        <div class="step-left">
+          <div class="step-num" style="background:rgba(74,63,212,.12);color:var(--purple);border:1.5px solid rgba(74,63,212,.3)">4</div>
+          <div class="step-line" style="background:transparent"></div>
+        </div>
+        <div class="step-body"><div class="step-title">Вернитесь в App Store</div><div class="step-text">Снова откройте <a href="https://apps.apple.com/app/openai-chatgpt/id6448311069" target="_blank" rel="noopener noreferrer">ChatGPT</a> и <a href="https://apps.apple.com/ru/app/perplexity-%D0%B8%D0%B8-%D0%BF%D0%BE%D0%B8%D1%81%D0%BA-%D0%B8-%D1%87%D0%B0%D1%82/id1668000334" target="_blank" rel="noopener noreferrer">Perplexity</a>. Если кнопка «Загрузить» появилась, установите приложения.</div></div>
+      </div>
+    </div>
+    <div style="padding:0 20px 16px"><div class="callout-row warn"><strong>⚠️ Перед сменой страны.</strong> Часть прежних покупок может быть недоступна в новом магазине. Заранее скачайте нужное. <a href="https://support.apple.com/ru-ru/118283" target="_blank" rel="noopener noreferrer">Инструкция Apple ↗</a></div></div>
+  </div>
+</section>
+
+<section class="section" id="support">
+  <div class="section-label">В помощь</div>
+  <h2 class="section-title">VPN и <span>оплата</span></h2>
+  <p class="section-desc">Здесь собраны варианты на случай, если понадобится настроить подключение или оформить платную подписку.</p><div class="table-scroll"><table class="prep-table">
+    <thead><tr><th scope="col">Что нужно</th><th scope="col">Где взять</th><th scope="col">Когда пригодится</th></tr></thead>
+    <tbody>
+<tr><td>VPN</td><td><a href="https://ded10.com" target="_blank" rel="noopener noreferrer">Дед VPN</a> · <a href="https://protonvpn.com" target="_blank" rel="noopener noreferrer">Proton VPN</a> · <a href="https://lantern.io" target="_blank" rel="noopener noreferrer">Lantern</a> · <a href="https://blancvpn.com/" target="_blank" rel="noopener noreferrer">BlancVPN</a>. Для BlancVPN проверьте промокод <strong>web3nity</strong> перед оплатой.</td><td>Если нужен VPN для вашего устройства. Доступность самих ИИ-сервисов зависит от страны.</td></tr>
+<tr><td>VPN для iPhone и iPad</td><td>Скачайте <a href="https://apps.apple.com/app/id6755142095" target="_blank" rel="noopener noreferrer">HitWave в App Store</a>. Для подключения понадобятся настройки VPN-сервера. Импортируйте их в приложение и включите подключение.</td><td>Если у вас есть настройки своего сервера или их выдал VPN-провайдер. Для ключа Outline есть <a href="https://getoutline.org/" target="_blank" rel="noopener noreferrer">клиент Outline</a>.</td></tr>
+<tr><td>Виртуальная карта</td><td>Если у вас нет иностранной карты, вы можете подключить виртуальную карту. Например, посмотрите условия <a href="https://platipomiru.com" target="_blank" rel="noopener noreferrer">«Плати по миру»</a> или <a href="https://wanttopay.net" target="_blank" rel="noopener noreferrer">Want to Pay</a>. Перед выпуском уточните страну банка, комиссии и поддержку регулярных платежей.</td><td>Только если решите оформить подписку. Для бесплатной регистрации карта не нужна.</td></tr>
+    </tbody>
+  </table></div><div style="margin-top:24px; display:flex; flex-direction:column; gap:8px;"><div class="callout-row "><strong>💳 Если оплачиваете ChatGPT.</strong> OpenAI проверяет регион оплаты и страну банка, выпустившего карту. <a href="https://help.openai.com/en/articles/7232916-why-was-my-credit-card-declined" target="_blank" rel="noopener noreferrer">Условия оплаты OpenAI ↗</a></div></div>
+</section>
+
+<section class="section" id="extra">
+  <div class="section-label">По желанию</div>
+  <h2 class="section-title">Вспомогательные <span>инструменты</span></h2>
+  <p class="section-desc">Сохраните на потом. Для занятия достаточно аккаунтов ChatGPT и Perplexity.</p><div class="comp-box"><div class="comp-header">Если захотите попробовать ещё</div><div class="comp-preview col"><div class="demo-list-item green-item"><div class="item-body"><div class="item-title"><a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">Gemini ↗</a></div><div class="item-desc">ИИ от Google. Откройте Gemini, войдите через Google-аккаунт и введите первый вопрос.</div></div></div>
+<div class="demo-list-item green-item"><div class="item-body"><div class="item-title"><a href="https://notebooklm.google.com" target="_blank" rel="noopener noreferrer">NotebookLM ↗</a></div><div class="item-desc">Для работы со своими материалами. Войдите через Google, создайте блокнот, добавьте PDF и задайте вопрос по документу.</div></div></div>
+<div class="demo-list-item purple-item"><div class="item-body"><div class="item-title"><a href="https://claude.ai" target="_blank" rel="noopener noreferrer">Claude ↗</a></div><div class="item-desc">Помогает с текстами и большими документами. Откройте сайт, выберите вход через Google или e-mail и следуйте подсказкам.</div></div></div></div></div>
+</section>
+
+<section class="section" id="check">
+  <div class="section-label">Итог</div>
+  <h2 class="section-title">Итоговая <span>шпаргалка</span></h2>
+  <p class="section-desc">Две короткие проверки перед занятием.</p><div class="table-scroll"><table class="sum-table">
+    <thead><tr><th scope="col">Сервис</th><th scope="col">Что сделать</th><th scope="col">Как понять, что готово</th></tr></thead>
+    <tbody>
+<tr><td><a href="#chatgpt" class="svc-name" style="color:var(--orange-red)">ChatGPT</a></td><td>В своём аккаунте отправьте сообщение.</td><td>В чате появился ответ.</td></tr>
+<tr><td><a href="#perplexity" class="svc-name" style="color:var(--blue)">Perplexity</a></td><td>Задайте вопрос о свежих новостях.</td><td>Получили ответ и открыли источник.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- FOOTER -->
+<footer class="guide-footer">
+  <div>
+    <strong>«ИИ в жизнь: старт с нуля»</strong> · Регистрация в инструментах<br>
+    Елена Сизых · <a href="https://t.me/taiga_elena" target="_blank">@taiga_elena</a>
+  </div>
+  <div style="text-align:right;font-size:12px">
+    Для участников курса
+  </div>
+</footer>
+
+</body>
+</html>

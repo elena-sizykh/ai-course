@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ИИ в жизнь: старт с нуля — видеозаписи уроков за 3 000 ₽</title>
-  <meta name="description" content="Два урока по ChatGPT и Perplexity в записи. Понятные запросы, работа с файлами, изображения, Codex и поиск с источниками. Стоимость видеозаписей — 3 000 ₽. Запросить у Елены в Telegram.">
+  <title>ИИ в жизнь: старт с нуля — видеозаписи уроков</title>
+  <meta name="description" content="Два урока по ChatGPT и Perplexity в записи. Понятные запросы, работа с файлами, изображения, Codex и поиск с источниками. Запросить видеозаписи и узнать условия можно у Елены в Telegram.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%23c084fc'/><stop offset='50%25' stop-color='%2322d3ee'/><stop offset='100%25' stop-color='%23f472b6'/></linearGradient></defs><rect width='32' height='32' rx='8' fill='%2307080f'/><text x='16' y='22' text-anchor='middle' font-size='18' fill='url(%23g)'>✦</text></svg>" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -85,7 +85,7 @@
     /* ── LESSON RECORDINGS ──────────────────── */
     .recordings-banner {
       display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
-      gap: 18px 26px; max-width: 100%; margin: 0 auto 34px; padding: 22px 26px;
+      gap: 18px 26px; max-width: 100%; margin: 36px auto 0; padding: 22px 26px; scroll-margin-top: 100px;
       border: 1px solid rgba(168,85,247,.4); border-radius: var(--rad);
       background: linear-gradient(120deg,rgba(168,85,247,.15),rgba(34,211,238,.08));
       box-shadow: 0 0 40px rgba(168,85,247,.1);
@@ -94,11 +94,10 @@
     .recordings-banner-title { display: block; font-size: 20px; font-weight: 800; line-height: 1.3; color: var(--text); }
     .recordings-banner-title span { color: var(--c); margin-right: 7px; font-size: 16px; }
     .recordings-banner p { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
-    .recordings-banner-price { color: var(--c); font-size: 28px; font-weight: 900; line-height: 1.2; white-space: nowrap; }
     .recordings-banner .btn { font-size: 14px; padding: 13px 22px; }
     .recordings-request:focus-visible { outline: 2px solid var(--c); outline-offset: 4px; }
     @media (max-width:640px) {
-      .recordings-banner { gap: 16px; padding: 22px 18px; margin-bottom: 28px; }
+      .recordings-banner { gap: 16px; padding: 22px 18px; margin-top: 28px; }
       .recordings-banner-copy { width: 100%; text-align: center; }
       .recordings-banner .btn { width: 100%; }
     }
@@ -448,25 +447,17 @@
   <div class="nav-logo">ИИ в жизнь ✦</div>
   <div class="nav-links">
     <a href="#program">Программа</a>
-    <a href="#price">Цена</a>
+    <a href="#recordings">Записи</a>
     <a href="#" onclick="event.preventDefault();document.getElementById('indivModal').classList.add('open')">1:1</a>
     <a href="slides/">Материалы</a>
     <a href="registration.html" class="nav-registration" aria-label="Открытая инструкция: регистрация и подготовка"><span class="nav-reg-long">Регистрация и подготовка</span><span class="nav-reg-short">Инструкция</span></a>
-    <a href="https://t.me/taiga_elena?text=%D0%95%D0%BB%D0%B5%D0%BD%D0%B0%2C%20%D0%BF%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B8%20%D0%B4%D0%B2%D1%83%D1%85%20%D1%83%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%20%C2%AB%D0%98%D0%98%20%D0%B2%20%D0%B6%D0%B8%D0%B7%D0%BD%D1%8C%3A%20%D1%81%D1%82%D0%B0%D1%80%D1%82%20%D1%81%20%D0%BD%D1%83%D0%BB%D1%8F%C2%BB%20%D0%B7%D0%B0%203%20000%20%E2%82%BD.%20%D0%9A%D0%B0%D0%BA%20%D0%BE%D0%BF%D0%BB%D0%B0%D1%82%D0%B8%D1%82%D1%8C%20%D0%B8%20%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%B8%D1%82%D1%8C%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%3F" class="nav-cta recordings-request" target="_blank" rel="noopener noreferrer">Купить записи</a>
+    <a href="https://t.me/taiga_elena?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81%D0%B8%D1%82%D1%8C%20%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B8%20%D1%83%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%20%C2%AB%D0%98%D0%98%20%D0%B2%20%D0%B6%D0%B8%D0%B7%D0%BD%D1%8C%C2%BB.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0%2C%20%D0%BA%D0%B0%D0%BA%20%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%B8%D1%82%D1%8C%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF." class="nav-cta recordings-request" target="_blank" rel="noopener noreferrer">Запросить запись</a>
   </div>
 </nav>
 
 <!-- ════ HERO ════ -->
 <section class="hero">
   <div class="hero-inner">
-    <div class="recordings-banner" aria-label="Видеозаписи уроков за 3 000 рублей">
-      <div class="recordings-banner-copy">
-        <strong class="recordings-banner-title"><span aria-hidden="true">▶</span>Видеозаписи уроков</strong>
-        <p>Два занятия · смотри в своём темпе</p>
-      </div>
-      <div class="recordings-banner-price">3 000 ₽</div>
-      <a href="https://t.me/taiga_elena?text=%D0%95%D0%BB%D0%B5%D0%BD%D0%B0%2C%20%D0%BF%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B8%20%D0%B4%D0%B2%D1%83%D1%85%20%D1%83%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%20%C2%AB%D0%98%D0%98%20%D0%B2%20%D0%B6%D0%B8%D0%B7%D0%BD%D1%8C%3A%20%D1%81%D1%82%D0%B0%D1%80%D1%82%20%D1%81%20%D0%BD%D1%83%D0%BB%D1%8F%C2%BB%20%D0%B7%D0%B0%203%20000%20%E2%82%BD.%20%D0%9A%D0%B0%D0%BA%20%D0%BE%D0%BF%D0%BB%D0%B0%D1%82%D0%B8%D1%82%D1%8C%20%D0%B8%20%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%B8%D1%82%D1%8C%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%3F" class="btn btn-primary recordings-request" target="_blank" rel="noopener noreferrer">Запросить видеозапись</a>
-    </div>
     <div class="hero-badge">Интенсив в записи · Для начинающих</div>
     <h1><span class="grad-text">ИИ в жизнь:</span><br>старт с нуля</h1>
     <p class="hero-sub">Два практических занятия в записи, чтобы познакомиться с ИИ и попробовать его в повседневных и рабочих задачах. Начни с ChatGPT, а затем разбери поиск и проверку информации в Perplexity.</p>
@@ -477,7 +468,7 @@
       <div class="meta-pill">Нулевой уровень</div>
     </div>
     <div class="hero-btns">
-      <a href="https://t.me/taiga_elena?text=%D0%95%D0%BB%D0%B5%D0%BD%D0%B0%2C%20%D0%BF%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B8%20%D0%B4%D0%B2%D1%83%D1%85%20%D1%83%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%20%C2%AB%D0%98%D0%98%20%D0%B2%20%D0%B6%D0%B8%D0%B7%D0%BD%D1%8C%3A%20%D1%81%D1%82%D0%B0%D1%80%D1%82%20%D1%81%20%D0%BD%D1%83%D0%BB%D1%8F%C2%BB%20%D0%B7%D0%B0%203%20000%20%E2%82%BD.%20%D0%9A%D0%B0%D0%BA%20%D0%BE%D0%BF%D0%BB%D0%B0%D1%82%D0%B8%D1%82%D1%8C%20%D0%B8%20%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%B8%D1%82%D1%8C%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%3F" class="btn btn-primary recordings-request" target="_blank" rel="noopener noreferrer" style="border:none;cursor:pointer">Запросить видеозапись</a>
+      <a href="https://t.me/taiga_elena?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81%D0%B8%D1%82%D1%8C%20%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B8%20%D1%83%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%20%C2%AB%D0%98%D0%98%20%D0%B2%20%D0%B6%D0%B8%D0%B7%D0%BD%D1%8C%C2%BB.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0%2C%20%D0%BA%D0%B0%D0%BA%20%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%B8%D1%82%D1%8C%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF." class="btn btn-primary recordings-request" target="_blank" rel="noopener noreferrer" style="border:none;cursor:pointer">Запросить видеозапись</a>
       <a href="#program" class="btn btn-ghost">Программа</a>
       <button onclick="document.getElementById('indivModal').classList.add('open')" class="btn btn-ghost" style="border:none;cursor:pointer">Хочу 1:1</button>
     </div>
@@ -630,6 +621,13 @@
       <button class="btn btn-outline-p" onclick="document.getElementById('programModal').classList.add('open')">Посмотреть полную программу</button>
       <p style="font-size:14px;color:var(--muted)">Есть вопросы о записях? Напиши мне — <a href="https://t.me/taiga_elena" style="color:var(--p2);text-decoration:none;font-weight:600">@taiga_elena</a></p>
     </div>
+    <div class="recordings-banner" id="recordings" aria-label="Запросить видеозаписи уроков">
+      <div class="recordings-banner-copy">
+        <strong class="recordings-banner-title"><span aria-hidden="true">▶</span>Видеозаписи уроков</strong>
+        <p>Два занятия · смотри в своём темпе</p>
+      </div>
+      <a href="https://t.me/taiga_elena?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81%D0%B8%D1%82%D1%8C%20%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B8%20%D1%83%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%20%C2%AB%D0%98%D0%98%20%D0%B2%20%D0%B6%D0%B8%D0%B7%D0%BD%D1%8C%C2%BB.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0%2C%20%D0%BA%D0%B0%D0%BA%20%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%B8%D1%82%D1%8C%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF." class="btn btn-primary recordings-request" target="_blank" rel="noopener noreferrer">Запросить видеозапись</a>
+    </div>
   </div>
 </section>
 <!-- ════ PROGRAM MODAL ════ -->
@@ -774,7 +772,7 @@
 <!-- ════ PRICE ════ -->
 <section class="price-sec" id="price">
   <div class="container">
-    <div class="s-label reveal" style="justify-content:center">Стоимость</div>
+    <div class="s-label reveal" style="justify-content:center">Форматы</div>
     <h2 class="s-title reveal" style="text-align:center">Выбери свой формат</h2>
     <p class="s-sub reveal" style="margin:0 auto 52px">Записи для самостоятельной практики или личная работа с твоими задачами</p>
     <div class="price-grid">
@@ -782,8 +780,7 @@
         <div class="price-special">Два урока · Видеозаписи</div>
         <div class="price-name">Уроки в записи</div>
         <div class="price-desc">ChatGPT и Perplexity с нуля, в удобном темпе</div>
-        <div class="price-amount grad-text">3 000</div>
-        <div class="price-period">₽ за записи двух уроков</div>
+        <div class="price-period" style="margin-top:20px;color:var(--p2);font-weight:700">Доступ по запросу</div>
         <ul class="price-list">
           <li>Два практических занятия в записи</li>
           <li>Разборы задач и демонстрации инструментов</li>
@@ -791,9 +788,9 @@
           <li>Возможность остановиться и повторить шаги</li>
           <li>Возвращайся к нужным фрагментам уроков</li>
         </ul>
-        <p style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:20px">Чтобы купить записи, напиши Елене в Telegram — она подскажет, как оплатить и получить доступ.</p>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:20px">Напиши Елене в Telegram — она расскажет об условиях и поможет получить записи.</p>
         <div class="price-btn-wrap" style="display:flex;flex-direction:column;gap:10px">
-          <a href="https://t.me/taiga_elena?text=%D0%95%D0%BB%D0%B5%D0%BD%D0%B0%2C%20%D0%BF%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B8%20%D0%B4%D0%B2%D1%83%D1%85%20%D1%83%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%20%C2%AB%D0%98%D0%98%20%D0%B2%20%D0%B6%D0%B8%D0%B7%D0%BD%D1%8C%3A%20%D1%81%D1%82%D0%B0%D1%80%D1%82%20%D1%81%20%D0%BD%D1%83%D0%BB%D1%8F%C2%BB%20%D0%B7%D0%B0%203%20000%20%E2%82%BD.%20%D0%9A%D0%B0%D0%BA%20%D0%BE%D0%BF%D0%BB%D0%B0%D1%82%D0%B8%D1%82%D1%8C%20%D0%B8%20%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%B8%D1%82%D1%8C%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%3F" class="btn btn-primary recordings-request" target="_blank" rel="noopener noreferrer" style="width:100%;justify-content:center;border:none;cursor:pointer">Запросить видеозапись</a>
+          <a href="https://t.me/taiga_elena?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81%D0%B8%D1%82%D1%8C%20%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B8%20%D1%83%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%20%C2%AB%D0%98%D0%98%20%D0%B2%20%D0%B6%D0%B8%D0%B7%D0%BD%D1%8C%C2%BB.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0%2C%20%D0%BA%D0%B0%D0%BA%20%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%B8%D1%82%D1%8C%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF." class="btn btn-primary recordings-request" target="_blank" rel="noopener noreferrer" style="width:100%;justify-content:center;border:none;cursor:pointer">Запросить видеозапись</a>
           <button onclick="document.getElementById('programModal').classList.add('open')" class="btn" style="width:100%;justify-content:center;background:rgba(168,85,247,.18);border:1.5px solid rgba(168,85,247,.5);color:#c084fc;cursor:pointer">Подробнее →</button>
         </div>
       </div>
@@ -897,7 +894,12 @@
 </section>
 
 
-<section id="guides" style="padding:76px 0"><div class="container"><div class="s-label">Библиотека курса</div><h2 class="s-title">Инструкции, к которым<br><span class="grad-text">можно вернуться</span></h2><p class="s-sub">Регистрация и подготовка открыты для всех. Руководства, PDF и слайды находятся в разделе для участников — для входа понадобится пароль курса.</p><p style="margin:0 0 28px"><a href="registration.html" class="btn btn-ghost">Регистрация и подготовка — открытая инструкция →</a></p><div class="new-guides-grid"><article class="new-guide-card glass neon-border"><h3>ChatGPT</h3><p>Chat, Work, Codex, модели, тарифы, файлы, голос, поиск и работа на компьютере.</p><div><a href="slides/">Материалы для участников →</a><span style="color:var(--muted);font-size:13px">PDF · 32 стр.</span></div></article><article class="new-guide-card glass neon-border"><h3>ChatGPT в Office</h3><p>Подключение к программам Microsoft, понятные кнопки, официальные изображения и упражнения.</p><div><a href="slides/">Материалы для участников →</a><span style="color:var(--muted);font-size:13px">PDF · 12 стр.</span></div></article><article class="new-guide-card glass neon-border"><h3>Perplexity</h3><p>Поиск с источниками, Research, Computer, Comet и проверка найденной информации.</p><div><a href="slides/">Материалы для участников →</a><span style="color:var(--muted);font-size:13px">PDF · 11 стр.</span></div></article><article class="new-guide-card glass neon-border"><h3>Claude</h3><p>Модели, Projects, Artifacts, Cowork и понятные задания для жизни и работы.</p><div><a href="slides/">Материалы для участников →</a><span style="color:var(--muted);font-size:13px">PDF · 11 стр.</span></div></article><article class="new-guide-card glass neon-border"><h3>Gemini</h3><p>Модели, Live, Canvas, подключённые приложения и сравнение Google AI планов.</p><div><a href="slides/">Материалы для участников →</a><span style="color:var(--muted);font-size:13px">PDF · 10 стр.</span></div></article><article class="new-guide-card glass neon-border"><h3>Gemini Notebook</h3><p>Бывший NotebookLM: источники, цитаты, Studio, аудиообзоры, карточки и практика.</p><div><a href="slides/">Материалы для участников →</a><span style="color:var(--muted);font-size:13px">PDF · 10 стр.</span></div></article></div><p style="margin-top:24px"><a href="registration.html" style="color:var(--c)">Подготовка к занятию и первый вход →</a> <span style="color:var(--muted)">·</span> <a href="slides/" style="color:var(--c)">Слайды для участников →</a></p></div></section>
+<section id="guides" style="padding:76px 0"><div class="container"><div class="s-label">Библиотека курса</div><h2 class="s-title">Инструкции, к которым<br><span class="grad-text">можно вернуться</span></h2><p class="s-sub">Регистрация и подготовка открыты для всех. Общая инструкция, 11 руководств и 59 памяток находятся в разделе для участников — для входа понадобится пароль курса.</p><p style="margin:0 0 28px"><a href="registration.html" class="btn btn-ghost">Регистрация и подготовка — открытая инструкция →</a></p><div class="glass" style="padding:26px;margin:0 0 24px">
+<h3 style="font-size:22px;margin-bottom:10px">Общая инструкция и библиотека курса</h3>
+<p style="color:var(--muted);margin-bottom:18px">11 руководств на 164 страницах: ChatGPT, Work, Codex, Perplexity, другие инструменты, GitHub и конфиденциальность. В комплекте — 59 коротких памяток.</p>
+<a href="slides/" class="btn btn-outline-p">Открыть общую инструкцию →</a>
+</div>
+<div class="new-guides-grid"><article class="new-guide-card glass neon-border"><h3>ChatGPT</h3><p>Chat, Work, Codex, модели, тарифы, файлы, голос, поиск и работа на компьютере.</p><div><a href="slides/">Материалы для участников →</a><span style="color:var(--muted);font-size:13px">PDF · 32 стр.</span></div></article><article class="new-guide-card glass neon-border"><h3>ChatGPT в Office</h3><p>Подключение к программам Microsoft, понятные кнопки, официальные изображения и упражнения.</p><div><a href="slides/">Материалы для участников →</a><span style="color:var(--muted);font-size:13px">PDF · 12 стр.</span></div></article><article class="new-guide-card glass neon-border"><h3>Perplexity</h3><p>Поиск с источниками, Research, Computer, Comet и проверка найденной информации.</p><div><a href="slides/">Материалы для участников →</a><span style="color:var(--muted);font-size:13px">PDF · 15 стр.</span></div></article><article class="new-guide-card glass neon-border"><h3>Claude</h3><p>Модели, Projects, Artifacts, Cowork и понятные задания для жизни и работы.</p><div><a href="slides/">Материалы для участников →</a><span style="color:var(--muted);font-size:13px">PDF · 11 стр.</span></div></article><article class="new-guide-card glass neon-border"><h3>Gemini</h3><p>Модели, Live, Canvas, подключённые приложения и сравнение Google AI планов.</p><div><a href="slides/">Материалы для участников →</a><span style="color:var(--muted);font-size:13px">PDF · 10 стр.</span></div></article><article class="new-guide-card glass neon-border"><h3>Gemini Notebook</h3><p>Бывший NotebookLM: источники, цитаты, Studio, аудиообзоры, карточки и практика.</p><div><a href="slides/">Материалы для участников →</a><span style="color:var(--muted);font-size:13px">PDF · 10 стр.</span></div></article></div><p style="margin-top:24px"><a href="registration.html" style="color:var(--c)">Подготовка к занятию и первый вход →</a> <span style="color:var(--muted)">·</span> <a href="slides/" style="color:var(--c)">Слайды для участников →</a></p></div></section>
 
 <!-- ════ FAQ ════ -->
 <section class="faq">
@@ -907,9 +909,9 @@
     <div class="faq-grid">
       <details class="reveal"><summary>Нужен ли опыт или технические знания?</summary><div class="faq-ans">Совсем нет. Курс создан именно для нулевого уровня. Если ты умеешь пользоваться браузером и мессенджером — этого достаточно.</div></details>
       <details class="reveal"><summary>Нужно ли что-то устанавливать или платить заранее?</summary><div class="faq-ans">Для начала — ничего. Большинство инструментов работают в браузере и имеют бесплатные версии. Разберём, что стоит попробовать бесплатно, а где платная подписка реально окупается.</div></details>
-      <details class="reveal"><summary>Что можно купить и сколько это стоит?</summary><div class="faq-ans">Видеозаписи двух уроков интенсива «ИИ в жизнь: старт с нуля» стоят 3 000 ₽. Занятия прошли 26 и 30 ноября 2026 года; записи можно смотреть в удобное время.</div></details>
+      <details class="reveal"><summary>Какие уроки доступны в записи?</summary><div class="faq-ans">Два урока интенсива «ИИ в жизнь: старт с нуля» по ChatGPT и Perplexity. Занятия прошли 26 и 30 ноября 2026 года; записи можно смотреть в удобное время.</div></details>
       <details class="reveal"><summary>Что если у меня не открывается нужный сервис?</summary><div class="faq-ans">Перед практикой проверь, открываются ли ChatGPT и Perplexity и получается ли отправить запрос. Если нет — напиши @taiga_elena, чтобы обсудить подготовку к занятиям. Доступ зависит от региона и правил сервисов.</div></details>
-      <details class="reveal"><summary>Как купить записи и получить доступ?</summary><div class="faq-ans">Нажми «Запросить видеозапись» и отправь сообщение Елене в <a href="https://t.me/taiga_elena?text=%D0%95%D0%BB%D0%B5%D0%BD%D0%B0%2C%20%D0%BF%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B8%20%D0%B4%D0%B2%D1%83%D1%85%20%D1%83%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%20%C2%AB%D0%98%D0%98%20%D0%B2%20%D0%B6%D0%B8%D0%B7%D0%BD%D1%8C%3A%20%D1%81%D1%82%D0%B0%D1%80%D1%82%20%D1%81%20%D0%BD%D1%83%D0%BB%D1%8F%C2%BB%20%D0%B7%D0%B0%203%20000%20%E2%82%BD.%20%D0%9A%D0%B0%D0%BA%20%D0%BE%D0%BF%D0%BB%D0%B0%D1%82%D0%B8%D1%82%D1%8C%20%D0%B8%20%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%B8%D1%82%D1%8C%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%3F" class="recordings-request" target="_blank" rel="noopener noreferrer" style="color:var(--c)">Telegram</a>. Она подскажет порядок оплаты и получения записей.</div></details>
+      <details class="reveal"><summary>Как запросить записи и получить доступ?</summary><div class="faq-ans">Нажми «Запросить видеозапись» и отправь сообщение Елене в <a href="https://t.me/taiga_elena?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81%D0%B8%D1%82%D1%8C%20%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B8%20%D1%83%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%20%C2%AB%D0%98%D0%98%20%D0%B2%20%D0%B6%D0%B8%D0%B7%D0%BD%D1%8C%C2%BB.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0%2C%20%D0%BA%D0%B0%D0%BA%20%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%B8%D1%82%D1%8C%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF." class="recordings-request" target="_blank" rel="noopener noreferrer" style="color:var(--c)">Telegram</a>. Она расскажет об условиях и поможет получить записи.</div></details>
       <details class="reveal"><summary>А если у меня специфическая сфера — поможет ли курс?</summary><div class="faq-ans">В записях разбираются задачи и примеры участников интенсива. Их можно адаптировать к своей работе. Если нужен персональный разбор твоей сферы, можно обсудить личную консультацию.</div></details>
     </div>
   </div>
@@ -919,9 +921,9 @@
 <section class="cta-final">
   <div class="container">
     <h2 class="reveal">Начни в удобное время.<br><span class="grad-text">Уроки есть в записи.</span></h2>
-    <p class="reveal">Два занятия по ChatGPT и Perplexity — за 3 000 ₽. Запроси видеозаписи у Елены в Telegram и переходи к практике в своём темпе.</p>
+    <p class="reveal">Запроси видеозаписи занятий по ChatGPT и Perplexity у Елены в Telegram и переходи к практике в своём темпе.</p>
     <div class="cta-btns reveal">
-      <a href="https://t.me/taiga_elena?text=%D0%95%D0%BB%D0%B5%D0%BD%D0%B0%2C%20%D0%BF%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B8%20%D0%B4%D0%B2%D1%83%D1%85%20%D1%83%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%20%C2%AB%D0%98%D0%98%20%D0%B2%20%D0%B6%D0%B8%D0%B7%D0%BD%D1%8C%3A%20%D1%81%D1%82%D0%B0%D1%80%D1%82%20%D1%81%20%D0%BD%D1%83%D0%BB%D1%8F%C2%BB%20%D0%B7%D0%B0%203%20000%20%E2%82%BD.%20%D0%9A%D0%B0%D0%BA%20%D0%BE%D0%BF%D0%BB%D0%B0%D1%82%D0%B8%D1%82%D1%8C%20%D0%B8%20%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%B8%D1%82%D1%8C%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%3F" class="btn btn-primary recordings-request" target="_blank" rel="noopener noreferrer" style="border:none;cursor:pointer">Запросить видеозапись</a>
+      <a href="https://t.me/taiga_elena?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81%D0%B8%D1%82%D1%8C%20%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B8%20%D1%83%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%20%C2%AB%D0%98%D0%98%20%D0%B2%20%D0%B6%D0%B8%D0%B7%D0%BD%D1%8C%C2%BB.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0%2C%20%D0%BA%D0%B0%D0%BA%20%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%B8%D1%82%D1%8C%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF." class="btn btn-primary recordings-request" target="_blank" rel="noopener noreferrer" style="border:none;cursor:pointer">Запросить видеозапись</a>
       <button onclick="document.getElementById('indivModal').classList.add('open')" class="btn btn-ghost" style="border:none;cursor:pointer">Хочу 1:1</button>
     </div>
   </div>
@@ -1009,5 +1011,3 @@
 
 </body>
 </html>
-
-
